@@ -1,0 +1,27 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ site.hero }}</h1>
+    <p class="lead">{{ site.description }}</p>
+  </div>
+</section>
+<section class="wrap board">
+  <div class="tools" data-tools hidden>
+    <label class="search"><span class="vh">Vakansiyalarni qidirish</span><input id="catalog-search" type="search" placeholder="{{ site.labels.search }}" autocomplete="off"></label>
+    {% if site.groups|length > 1 %}<div class="filters" role="group" aria-label="Sohalar"><button type="button" data-filter="" aria-pressed="true">Hammasi</button>{% for group in site.groups %}{% if group.name %}<button type="button" data-filter="{{ group.name }}" aria-pressed="false">{{ group.name }}</button>{% endif %}{% endfor %}</div>{% endif %}
+    <p id="catalog-count" class="count" role="status"></p>
+  </div>
+  <h2 class="vh">Vakansiyalar</h2>
+  {% include "business_sites/_items.html" %}
+  <p id="empty-catalog" class="empty" hidden>Bu so‘z bo‘yicha vakansiya yo‘q. Boshqa so‘z bilan qidiring yoki <a href="{% url 'contact' %}">umumiy ariza qoldiring</a>.</p>
+</section>
+<section class="how wrap block">
+  <h2>Ariza qanday ko‘rib chiqiladi</h2>
+  <ol><li><h3>Siz topshirasiz</h3><p>Ism, telefon va tajribangizni yozasiz. 2 daqiqa.</p></li><li><h3>Biz tekshiramiz</h3><p>Ariza to‘liqligini ko‘rib, shu kuni ish beruvchiga yuboramiz.</p></li><li><h3>Ish beruvchi qo‘ng‘iroq qiladi</h3><p>Odatda 3 ish kunida suhbatga taklif qilinadi.</p></li></ol>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
